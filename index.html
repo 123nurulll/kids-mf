@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids' Maulid Fest: Kuis Cerdas Cermat Islam</title>
+    <style>
+        /* Import font Poppins dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        /* Definisi variabel warna untuk kemudahan kustomisasi */
+        :root {
+            --primary-color: #4CAF50; /* Hijau Cerah */
+            --secondary-color: #FFC107; /* Kuning Cerah */
+            --tertiary-color: #2196F3; /* Biru Cerah */
+            --background-color: #E3F2FD; /* Biru Muda Pudar */
+            --card-background: #FFFFFF; /* Putih */
+            --text-color: #333;
+            --success-color: #4CAF50;
+            --error-color: #F44336;
+            --header-footer-bg: #81C784; /* Hijau yang lebih lembut */
+        }
+
+        /* Gaya dasar untuk body dan container utama */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Gaya untuk header */
+        header {
+            width: 100%;
+            background-color: var(--header-footer-bg);
+            color: var(--card-background);
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        header span {
+            font-size: 1.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        header .logo {
+            max-width: 80px;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        /* Gaya panel scoreboard (bagian atas) */
+        .scoreboard-panel {
+            width: 95%;
+            max-width: 1200px;
+            background-color: #FFCC80; /* Latar belakang oranye */
+            border: 3px solid #FF8F00; /* Border oranye tua */
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .scoreboard-panel h2 {
+            color: var(--text-color);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .scoreboard-list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap; /* Mempertahankan item dalam satu baris */
+            justify-content: space-around; /* Sejajarkan item dengan rata kanan-kiri */
+            gap: 5px; /* Kurangi jarak antar item */
+        }
+
+        .scoreboard-item {
+            flex-basis: 15%; /* Beri ruang agar bisa menyusut */
+            min-width: 80px; /* Lebar minimum untuk layar kecil */
+            border-radius: 15px;
+            padding: 10px; /* Kurangi padding agar lebih ringkas */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            color: #333; 
+        }
+        
+        .scoreboard-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Definisi warna untuk setiap tim dengan kontras yang lebih baik */
+        .group-color-0 { background-color: #FFEBEE; border: 2px solid #D32F2F; } /* Merah muda, border merah */
+        .group-color-1 { background-color: #E8F5E9; border: 2px solid #388E3C; } /* Hijau muda, border hijau tua */
+        .group-color-2 { background-color: #E3F2FD; border: 2px solid #1976D2; } /* Biru muda, border biru tua */
+        .group-color-3 { background-color: #FFFDE7; border: 2px solid #FFC107; } /* Kuning muda, border kuning tua */
+        .group-color-4 { background-color: #F3E5F5; border: 2px solid #7B1FA2; } /* Ungu muda, border ungu tua */
+
+        .group-name {
+            font-weight: bold;
+            font-size: 1em; /* Kurangi ukuran font */
+            margin-bottom: 5px;
+            color: #333;
+            text-align: center;
+        }
+
+        .group-score {
+            font-size: 1.2em; /* Kurangi ukuran font */
+            font-weight: bold;
+            color: var(--tertiary-color);
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            width: 40px; /* Kurangi ukuran lingkaran skor */
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Kontainer utama untuk semua tampilan kuis */
+        .main-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: var(--card-background);
+            padding: 40px; /* Padding lebih lebar */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Gaya untuk tampilan di layar yang sangat kecil (ponsel) */
+        @media (max-width: 480px) {
+            .scoreboard-item {
+                flex-basis: 19%;
+                min-width: 50px;
+            }
+        }
+        
+        /* Kontainer baru untuk tampilan pemilihan tim dan amplop */
+        .selection-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* Gaya umum untuk setiap panel pemilihan */
+        .selection-panel {
+            width: 100%;
+            max-width: 500px;
+            background-color: #f7f7f7;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        /* Media query untuk mengubah tata letak pada layar kecil */
+        @media (max-width: 768px) {
+            .selection-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .selection-panel {
+                width: 95%;
+            }
+            .question-buttons-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .action-buttons-container {
+                flex-direction: row;
+                width: 100%;
+            }
+            .action-button {
+                flex: 1;
+            }
+        }
+
+        /* Animasi fade-in saat halaman dimuat */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gaya untuk judul dan logo */
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        /* Gaya untuk tombol tim */
+        .group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .group-button {
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .group-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #388E3C;
+        }
+
+        /* Gaya grid untuk amplop */
+        .envelope-grid {
+            display: none; /* Awalnya disembunyikan */
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Gaya untuk tombol amplop */
+        .envelope {
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--card-background);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Efek kilau pada tombol amplop */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 120%;
+            height: 120%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+            background-size: 10px 10px;
+            animation: shine 2s linear infinite;
+        }
+
+        /* Efek hover dan active pada tombol amplop */
+        .envelope:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #FFB300;
+        }
+
+        .envelope:active {
+            transform: translateY(0);
+        }
+
+        @keyframes shine {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        /* Gaya untuk halaman kuis */
+        .quiz-container {
+            display: none;
+            flex-direction: column; /* Kontainer utama untuk halaman kuis diatur dalam kolom */
+            animation: fadeIn 1s ease-in-out;
+            width: 100%;
+        }
+
+        /* Kontainer baru untuk judul kuis dan timer */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 15px;
+            margin-bottom: 20px; /* Tambahkan margin bawah untuk memisahkan dari konten soal */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-header h2 {
+            font-size: 1.8em;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        #timer {
+            font-family: monospace;
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--tertiary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Animasi berkedip untuk timer saat waktu hampir habis */
+        @keyframes pulse-red {
+            0% { color: var(--tertiary-color); transform: scale(1); }
+            50% { color: var(--error-color); transform: scale(1.1); }
+            100% { color: var(--tertiary-color); transform: scale(1); }
+        }
+
+        #timer.pulse {
+            animation: pulse-red 1s infinite;
+        }
+
+        /* Kontainer untuk soal dan tombol aksi (tampilan samping) */
+        .question-buttons-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start; /* Sejajarkan di bagian atas */
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* Gaya untuk card pertanyaan */
+        .question-card {
+            background-color: #FFF9C4; /* Warna kuning pucat untuk kontras lebih baik */
+            color: var(--text-color); /* Warna teks gelap */
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            text-align: left;
+        }
+
+        .question-card h2 {
+            font-size: 1.8em;
+            margin: 0;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        #question-text {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        /* Gaya untuk opsi jawaban */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+            grid-template-rows: repeat(2, auto); /* 2 baris */
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .option-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            text-align: left;
+            border: 2px solid #2196F3; 
+            border-radius: 10px;
+            background-color: var(--tertiary-color);
+            color: var(--card-background);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .option-button:hover:not(:disabled) {
+            background-color: #1E88E5;
+            transform: translateY(-2px);
+        }
+        
+        .option-button.selected {
+            background-color: #0d47a1; 
+            border-color: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-button.correct {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .option-button.incorrect {
+            background-color: var(--error-color);
+            border-color: var(--error-color);
+        }
+
+        /* Gaya untuk pesan validasi jawaban */
+        .validation-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: none;
+            animation: popUp 0.5s ease-out;
+        }
+        .validation-message.correct {
+            background-color: var(--success-color);
+            color: var(--card-background);
+        }
+
+        .validation-message.incorrect {
+            background-color: var(--error-color);
+            color: var(--card-background);
+        }
+
+        /* Kontainer untuk tombol aksi */
+        .action-buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 250px;
+        }
+
+        .action-button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-sizing: border-box;
+        }
+
+        .action-button:hover {
+            background-color: #388E3C;
+            transform: scale(1.05);
+        }
+        
+        .action-button.confirm-button {
+            background-color: #4CAF50;
+        }
+
+        .action-button.next-button {
+            background-color: #2196F3;
+            display: none;
+        }
+
+        /* Gaya untuk halaman hasil */
+        .results-container {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+            width: 100%;
+        }
+
+        .results-card {
+            background-color: var(--card-background);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-card h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .results-card p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .results-card .correct-score {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .results-card .incorrect-score {
+            color: var(--error-color);
+            font-weight: bold;
+        }
+
+        /* Gaya untuk tombol "Kembali ke Beranda" */
+        .home-button {
+            background-color: var(--secondary-color);
+            color: var(--card-background);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .home-button:hover {
+            background-color: #FFB300;
+            transform: scale(1.05);
+        }
+
+        /* Gaya untuk tombol "Hapus Skor" */
+        .reset-score-button {
+            background-color: var(--error-color);
+            color: var(--card-background);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .reset-score-button:hover {
+            background-color: #d32f2f;
+            transform: scale(1.05);
+        }
+
+        /* Animasi pop-up untuk pesan validasi */
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Gaya untuk footer */
+        footer {
+            width: 100%;
+            background-color: var(--header-footer-bg);
+            color: var(--card-background);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Tambahkan library Tone.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+    <header>
+        <div class="header-content">
+            <!-- Ganti URL di bawah ini dengan URL logo acara Anda. -->
+            <img id="event-logo" class="logo" src="https://placehold.co/80x80/4CAF50/FFFFFF?text=Logo" alt="Logo Event Maulid Fest">
+            <span>Soal Cerdas Cermat Kids' Maulid Fest 2025</span>
+        </div>
+    </header>
+    
+    <!-- Panel Kiri: Scoreboard Tim -->
+    <div class="scoreboard-panel">
+        <h2>Skor Tim</h2>
+        <ul class="scoreboard-list" id="scoreboard">
+            <!-- Skor tim akan dirender di sini oleh JavaScript -->
+        </ul>
+    </div>
+
+    <!-- Kontainer utama untuk semua tampilan kuis -->
+    <div class="main-container">
+        <!-- Halaman Awal - Menu Pilihan Tim & Amplop -->
+        <div id="start-page" class="selection-container">
+            <!-- Panel untuk memilih tim -->
+            <div id="group-selection-view" class="selection-panel">
+                <h1>Pilih Tim</h1>
+                <p>Selamat datang! Silakan pilih tim untuk memulai kuis.</p>
+                <div class="group-grid" id="group-buttons-container">
+                    <!-- Tombol tim akan dirender di sini oleh JavaScript -->
+                </div>
+                <!-- Tombol baru untuk menghapus skor -->
+                <button class="reset-score-button" id="reset-score-button">Hapus Semua Skor</button>
+            </div>
+            
+            <!-- Panel untuk memilih amplop -->
+            <div id="envelope-selection-view" class="selection-panel" style="display:none;">
+                <h1>Pilih Amplop</h1>
+                <p>Tim <span id="current-group-name"></span>, silakan pilih amplop berisi 10 soal.</p>
+                <div class="envelope-grid">
+                    <button class="envelope" data-packet="A">Amplop A</button>
+                    <button class="envelope" data-packet="B">Amplop B</button>
+                    <button class="envelope" data-packet="C">Amplop C</button>
+                    <button class="envelope" data-packet="D">Amplop D</button>
+                    <button class="envelope" data-packet="E">Amplop E</button>
+                    <button class="envelope" data-packet="F">Amplop F</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Kuis -->
+        <div id="quiz-page" class="quiz-container">
+            <!-- Kontainer untuk judul dan timer (ini berada di baris terpisah di atas) -->
+            <div class="quiz-header">
+                <h2 id="quiz-title"></h2>
+                <div id="timer">00.00</div>
+            </div>
+            <!-- Kontainer untuk soal dan tombol aksi (ini berada di baris terpisah di bawah) -->
+            <div class="question-buttons-wrapper">
+                <div class="question-card">
+                    <p id="question-text"></p>
+                    <div class="options-grid" id="options-container"></div>
+                </div>
+                <div class="action-buttons-container">
+                    <div id="validation-message" class="validation-message"></div>
+                    <button id="confirm-answer" class="action-button confirm-button">Konfirmasi Jawaban</button>
+                    <button id="next-question" class="action-button next-button">Soal Selanjutnya</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Hasil -->
+        <div id="results-page" class="results-container">
+            <div class="results-card">
+                <h2>Hasil Kuis!</h2>
+                <p>Jawaban Benar: <span id="correct-answers" class="correct-score">0</span></p>
+                <p>Jawaban Salah: <span id="incorrect-answers" class="incorrect-score">0</span></p>
+                <button class="home-button" onclick="resetQuiz()">Kembali ke Beranda</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Hak cipta : Kids maulid fest 2025
+    </footer>
+
+    <script>
+        // Data soal kuis dalam format JavaScript. Setiap amplop memiliki 10 soal unik.
+        const quizData = {
+            A: [
+                { question: "Siapa nama ayah Nabi Muhammad SAW?", options: ["Ali", "Abdullah", "Abu Thalib", "Abu Bakar"], answer: 1 },
+                { question: "Di kota mana Nabi Muhammad SAW dilahirkan?", options: ["Madinah", "Mekkah", "Yaman", "Jeddah"], answer: 1 },
+                { question: "Siapa nama ibu Nabi Muhammad SAW?", options: ["Siti Khadijah", "Siti Aisyah", "Siti Fatimah", "Siti Aminah"], answer: 3 },
+                { question: "Nabi Muhammad SAW dilahirkan pada tahun?", options: ["Tahun Kuda", "Tahun Gajah", "Tahun Unta", "Tahun Singa"], answer: 1 },
+                { question: "Siapa nama kakek Nabi Muhammad SAW yang merawatnya?", options: ["Abu Lahab", "Abu Thalib", "Abdul Muthalib", "Abu Bakar"], answer: 2 },
+                { question: "Suku Nabi Muhammad SAW adalah suku?", options: ["Anshar", "Muhajirin", "Quraisy", "Bani Israil"], answer: 2 },
+                { question: "Apa sebutan untuk hari kelahiran Nabi Muhammad SAW?", options: ["Isra Mi'raj", "Hijrah", "Maulid", "Idul Fitri"], answer: 2 },
+                { question: "Peristiwa Isra Mi'raj adalah perjalanan Nabi Muhammad SAW pada malam hari, dari Masjidil Haram ke...?", options: ["Masjid Nabawi", "Masjid Quba", "Masjid Al-Aqsa", "Masjid Al-Azhar"], answer: 2 },
+                { question: "Nama istri Nabi Muhammad SAW yang pertama adalah?", options: ["Aisyah", "Fatimah", "Khadijah", "Zainab"], answer: 2 },
+                { question: "Nabi Muhammad SAW dikenal dengan julukan Al-Amin yang artinya?", options: ["Pemberani", "Terpercaya", "Pemaaf", "Sabar"], answer: 1 }
+            ],
+            B: [
+                { question: "Apa nama gua tempat Nabi Muhammad SAW menerima wahyu pertama?", options: ["Gua Tsur", "Gua Hira", "Gua Uhud", "Gua Nur"], answer: 1 },
+                { question: "Malaikat yang menyampaikan wahyu kepada Nabi Muhammad SAW adalah?", options: ["Izrail", "Mikail", "Jibril", "Israfil"], answer: 2 },
+                { question: "Wahyu pertama yang diterima Nabi adalah surat?", options: ["Al-Fatihah", "Al-Ikhlas", "Al-Alaq", "Al-Baqarah"], answer: 2 },
+                { question: "Apa nama kitab suci umat Islam?", options: ["Injil", "Zabur", "Taurat", "Al-Qur'an"], answer: 3 },
+                { question: "Ada berapa rukun Islam?", options: ["3", "4", "5", "6"], answer: 2 },
+                { question: "Rukun Islam yang pertama adalah?", options: ["Salat", "Syahadat", "Zakat", "Puasa"], answer: 1 },
+                { question: "Rukun Islam yang kedua adalah?", options: ["Puasa", "Haji", "Salat", "Zakat"], answer: 2 },
+                { question: "Ada berapa rukun iman?", options: ["4", "5", "6", "7"], answer: 2 },
+                { question: "Rukun Iman yang pertama adalah percaya kepada...?", options: ["Malaikat", "Kitab Allah", "Nabi dan Rasul", "Allah SWT"], answer: 3 },
+                { question: "Sebagai muslim, kita harus beriman kepada malaikat dan...?", options: ["Kitab, Rasul, dan Hari Akhir", "Manusia", "Bintang", "Binatang"], answer: 0 }
+            ],
+            C: [
+                { question: "Apa nama ibadah wajib yang dilakukan di bulan Ramadhan?", options: ["Salat", "Zakat", "Puasa", "Haji"], answer: 2 },
+                { question: "Salat fardu yang dikerjakan saat matahari terbit adalah?", options: ["Dzuhur", "Subuh", "Ashar", "Maghrib"], answer: 1 },
+                { question: "Salat adalah tiang...?", options: ["Keluarga", "Masyarakat", "Negara", "Agama"], answer: 3 },
+                { question: "Jumlah waktu salat fardu dalam sehari semalam adalah?", options: ["3", "4", "5", "6"], answer: 2 },
+                { question: "Malaikat yang bertugas membagi rezeki adalah?", options: ["Malaikat Izrail", "Malaikat Jibril", "Malaikat Mikail", "Malaikat Israfil"], answer: 2 },
+                { question: "Nabi yang dikenal sangat sabar dan diuji dengan penyakit adalah?", options: ["Nabi Musa", "Nabi Yusuf", "Nabi Ayyub", "Nabi Nuh"], answer: 2 },
+                { question: "Nabi yang bisa berbicara dengan binatang adalah?", options: ["Nabi Adam", "Nabi Daud", "Nabi Sulaiman", "Nabi Isa"], answer: 2 },
+                { question: "Apa nama masjid pertama yang dibangun Nabi Muhammad SAW?", options: ["Masjid Nabawi", "Masjid Quba", "Masjid Al-Aqsa", "Masjidil Haram"], answer: 1 },
+                { question: "Siapakah sahabat yang menemani Nabi hijrah ke Madinah?", options: ["Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib", "Abu Bakar As-Shiddiq"], answer: 3 },
+                { question: "Di mana Nabi Muhammad SAW dimakamkan?", options: ["Mekkah", "Madinah", "Jeddah", "Thaif"], answer: 1 }
+            ],
+            D: [
+                { question: "Siapa nama paman Nabi yang sangat membenci Islam?", options: ["Abu Lahab", "Abu Thalib", "Hamzah", "Al-Abbas"], answer: 0 },
+                { question: "Perjalanan Nabi Muhammad SAW hijrah adalah dari Mekkah ke kota?", options: ["Yaman", "Madinah", "Syiria", "Thaif"], answer: 1 },
+                { question: "Pilar Islam yang pertama, Syahadat, artinya pengakuan bahwa tidak ada Tuhan selain?", options: ["Nabi", "Malaikat", "Allah", "Manusia"], answer: 2 },
+                { question: "Apa yang dilakukan Nabi Muhammad SAW saat bayi?", options: ["Langsung berjalan", "Langsung berbicara", "Tersenyum", "Sujud"], answer: 3 },
+                { question: "Kisah Nabi yang membuat bahtera besar untuk menyelamatkan umatnya adalah?", options: ["Nabi Ibrahim", "Nabi Adam", "Nabi Nuh", "Nabi Musa"], answer: 2 },
+                { question: "Apa yang dimaksud dengan hijrah?", options: ["Berperang", "Berpindah tempat", "Berlibur", "Berdoa"], answer: 1 },
+                { question: "Apa nama binatang yang dinaiki Nabi saat Isra Mi'raj?", options: ["Kuda", "Unta", "Buraq", "Gajah"], answer: 2 },
+                { question: "Pekerjaan Nabi Muhammad SAW sebelum menjadi Rasul adalah?", options: ["Petani", "Pedagang", "Nelayan", "Tukang kayu"], answer: 1 },
+                { question: "Ada berapa jumlah nabi dan rasul yang wajib diketahui umat Islam?", options: ["20", "25", "30", "35"], answer: 1 },
+                { question: "Bulan puasa bagi umat Islam adalah bulan?", options: ["Syawal", "Ramadan", "Rajab", "Sya'ban"], answer: 1 }
+            ],
+            E: [
+                { question: "Siapa anak perempuan Nabi Muhammad SAW yang paling dicintai?", options: ["Fatimah", "Aisyah", "Zainab", "Ruqayyah"], answer: 0 },
+                { question: "Surat terpendek dalam Al-Qur'an adalah?", options: ["Al-Fatihah", "Al-Ashr", "Al-Kautsar", "An-Nas"], answer: 2 },
+                { question: "Sujud adalah gerakan salat yang melambangkan?", options: ["Kekuatan", "Ketaatan", "Kerendahan hati", "Rasa syukur"], answer: 2 },
+                { question: "Nabi siapa yang lahir tanpa seorang ayah?", options: ["Nabi Adam", "Nabi Musa", "Nabi Isa", "Nabi Idris"], answer: 2 },
+                { question: "Sebutkan nama malaikat yang bertugas meniup sangkakala di hari kiamat?", options: ["Malaikat Jibril", "Malaikat Mikail", "Malaikat Izrail", "Malaikat Israfil"], answer: 3 },
+                { question: "Siapa nama sahabat yang terkenal karena keberaniannya?", options: ["Umar bin Khattab", "Ali bin Abi Thalib", "Abu Bakar", "Zaid bin Haritsah"], answer: 0 },
+                { question: "Apa nama masjid suci yang ada di kota Mekkah?", options: ["Masjid Nabawi", "Masjid Al-Aqsa", "Masjid Quba", "Masjidil Haram"], answer: 3 },
+                { question: "Malaikat yang bertugas mencabut nyawa adalah?", options: ["Malaikat Mikail", "Malaikat Jibril", "Malaikat Izrail", "Malaikat Israfil"], answer: 2 },
+                { question: "Tiga ibadah wajib dalam rukun Islam adalah salat, puasa, dan...?", options: ["Sedekah", "Kurban", "Zakat", "Haji"], answer: 2 },
+                { question: "Apa nama hari raya yang jatuh setelah bulan Ramadhan?", options: ["Idul Adha", "Idul Fitri", "Maulid Nabi", "Tahun Baru Hijriyah"], answer: 1 }
+            ],
+            F: [
+                { question: "Kisah Nabi Yusuf dan...?", options: ["Kerajaannya", "Sumur", "Anjing", "Kebun"], answer: 1 },
+                { question: "Nabi yang membangun Ka'bah bersama ayahnya adalah?", options: ["Nabi Muhammad", "Nabi Musa", "Nabi Ibrahim", "Nabi Ismail"], answer: 3 },
+                { question: "Nabi yang dibakar hidup-hidup tapi tidak hangus adalah?", options: ["Nabi Luth", "Nabi Sholeh", "Nabi Nuh", "Nabi Ibrahim"], answer: 3 },
+                { question: "Malaikat yang menjaga surga adalah?", options: ["Ridwan", "Malik", "Raqib", "Atid"], answer: 0 },
+                { question: "Malaikat yang mencatat amal baik manusia adalah?", options: ["Atid", "Raqib", "Munkar", "Nakir"], answer: 1 },
+                { question: "Malaikat yang menanyai manusia di alam kubur adalah?", options: ["Raqib dan Atid", "Jibril dan Mikail", "Munkar dan Nakir", "Israfil dan Izrail"], answer: 2 },
+                { question: "Siapa nama ayah dari Nabi Ismail?", options: ["Nabi Nuh", "Nabi Yunus", "Nabi Ibrahim", "Nabi Ishaq"], answer: 2 },
+                { question: "Malaikat yang meniup sangkakala adalah?", options: ["Malaikat Izrail", "Malaikat Mikail", "Malaikat Israfil", "Malaikat Jibril"], answer: 2 },
+                { question: "Apa nama masjid suci di Yerusalem?", options: ["Masjid Quba", "Masjid Nabawi", "Masjid Al-Aqsa", "Masjidil Haram"], answer: 2 },
+                { question: "Rasulullah mengajarkan Islam dengan cara?", options: ["Dengan paksaan", "Dengan harta", "Dengan lemah lembut dan teladan", "Dengan uang"], answer: 2 }
+            ]
+        };
+        
+        // --- LOGIKA LOKAL UNTUK PENYIMPANAN SKOR ---
+        
+        // Data dan variabel global untuk melacak skor tim
+        const initialGroups = [
+            { name: "TIM A", score: 0 },
+            { name: "TIM B", score: 0 },
+            { name: "TIM C", score: 0 },
+            { name: "TIM D", score: 0 },
+            { name: "TIM E", score: 0 }
+        ];
+
+        let groups; // Deklarasikan variabel groups di sini
+
+        // Fungsi untuk memuat data skor dari localStorage
+        function loadScores() {
+            const storedScores = localStorage.getItem('maulidQuizScores');
+            if (storedScores) {
+                try {
+                    // Jika ada data tersimpan, parse JSON-nya
+                    groups = JSON.parse(storedScores);
+                } catch (e) {
+                    // Jika ada error, gunakan data awal
+                    console.error("Gagal memuat skor dari localStorage, menggunakan data default.", e);
+                    groups = initialGroups;
+                }
+            } else {
+                // Jika tidak ada data tersimpan, gunakan data awal
+                groups = initialGroups;
+            }
+            renderScoreboard();
+        }
+
+        // Fungsi untuk menyimpan data skor ke localStorage
+        function saveScores() {
+            try {
+                // Simpan array groups sebagai string JSON
+                localStorage.setItem('maulidQuizScores', JSON.stringify(groups));
+            } catch (e) {
+                console.error("Gagal menyimpan skor ke localStorage.", e);
+            }
+        }
+        
+        // Fungsi untuk menghapus semua skor dari localStorage
+        function resetScores() {
+            localStorage.removeItem('maulidQuizScores');
+            // Reset groups ke nilai awal dan render ulang
+            groups = initialGroups.map(group => ({ ...group, score: 0 }));
+            renderScoreboard();
+            alert("Semua skor telah berhasil dihapus.");
+        }
+
+        let currentPacket = null;
+        let currentGroupIndex = null;
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let timerInterval;
+        let tickSoundInterval;
+        let selectedAnswerIndex = null;
+        let startTime;
+        let timeLimit = 10000; // 10 detik dalam milidetik
+
+        // Inisialisasi audio dengan Tone.js
+        const correctSound = new Tone.Synth().toDestination();
+        const incorrectSound = new Tone.Synth({
+            oscillator: { type: "square" },
+            envelope: { attack: 0.001, decay: 0.1, sustain: 0, release: 0.1 },
+        }).toDestination();
+        const resultsSound = new Tone.PolySynth().toDestination();
+        
+        // Suara detikan timer
+        const tickSound = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.1 }
+        }).toDestination();
+        
+        // Mendapatkan elemen-elemen dari DOM
+        const startPage = document.getElementById('start-page');
+        const quizPage = document.getElementById('quiz-page');
+        const resultsPage = document.getElementById('results-page');
+        const scoreboardList = document.getElementById('scoreboard');
+        const groupButtonsContainer = document.getElementById('group-buttons-container');
+        const envelopeSelectionView = document.getElementById('envelope-selection-view');
+        const groupSelectionView = document.getElementById('group-selection-view');
+        const currentGroupNameEl = document.getElementById('current-group-name');
+        const envelopeButtons = document.querySelectorAll('.envelope');
+        const quizTitle = document.getElementById('quiz-title');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const validationMessage = document.getElementById('validation-message');
+        const confirmButton = document.getElementById('confirm-answer');
+        const nextButton = document.getElementById('next-question');
+        const correctAnswersEl = document.getElementById('correct-answers');
+        const incorrectAnswersEl = document.getElementById('incorrect-answers');
+        const eventLogo = document.getElementById('event-logo');
+        const timerEl = document.getElementById('timer');
+        const envelopeGrid = document.querySelector('.envelope-grid');
+        const resetButton = document.getElementById('reset-score-button');
+
+        // Fungsi untuk menampilkan halaman tertentu
+        function showPage(pageId) {
+            startPage.style.display = 'none';
+            quizPage.style.display = 'none';
+            resultsPage.style.display = 'none';
+            document.getElementById(pageId).style.display = 'flex'; // Menggunakan flexbox
+        }
+
+        // Fungsi untuk merender scoreboard
+        function renderScoreboard() {
+            scoreboardList.innerHTML = '';
+            // Menghapus pengurutan agar posisi tim tetap
+            groups.forEach((group, index) => {
+                const li = document.createElement('li');
+                li.classList.add('scoreboard-item', `group-color-${index}`);
+                li.innerHTML = `<span class="group-name">${group.name}</span><span class="group-score">${group.score}</span>`;
+                scoreboardList.appendChild(li);
+            });
+        }
+        
+        // Fungsi untuk merender tombol tim
+        function renderGroupButtons() {
+            groupButtonsContainer.innerHTML = '';
+            groups.forEach((group, index) => {
+                const button = document.createElement('button');
+                button.textContent = group.name;
+                button.classList.add('group-button');
+                button.addEventListener('click', () => selectGroup(index));
+                groupButtonsContainer.appendChild(button);
+            });
+        }
+        
+        // Fungsi untuk memilih tim
+        function selectGroup(index) {
+            currentGroupIndex = index;
+            currentGroupNameEl.textContent = groups[index].name;
+            envelopeSelectionView.style.display = 'block';
+            envelopeGrid.style.display = 'grid';
+        }
+
+        // Fungsi untuk memulai kuis
+        async function startQuiz(packetId) {
+            // Memulai konteks audio karena interaksi pengguna
+            await Tone.start();
+            
+            currentPacket = packetId;
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            quizTitle.textContent = `Amplop ${packetId}`;
+            showPage('quiz-page');
+            displayQuestion();
+        }
+
+        // Fungsi untuk menampilkan pertanyaan dan opsi
+        function displayQuestion() {
+            // Mengatur timer
+            startTime = performance.now();
+            clearInterval(timerInterval);
+            clearInterval(tickSoundInterval);
+            timerEl.classList.remove('pulse');
+
+            let lastSecond = timeLimit / 1000;
+
+            tickSoundInterval = setInterval(() => {
+                // Mainkan suara setiap detik
+                if (lastSecond > 0) {
+                    tickSound.triggerAttackRelease("C6", "16n");
+                    lastSecond--;
+                }
+            }, 1000);
+
+            timerInterval = setInterval(() => {
+                const elapsedTime = performance.now() - startTime;
+                const timeLeft = Math.max(0, timeLimit - elapsedTime);
+                
+                const seconds = Math.floor(timeLeft / 1000);
+                const milliseconds = Math.floor((timeLeft % 1000) / 10); // Ambil dua digit pertama
+                
+                timerEl.textContent = `${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(2, '0')}`;
+                
+                if (seconds <= 3) {
+                    timerEl.classList.add('pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    clearInterval(tickSoundInterval);
+                    timerEl.classList.remove('pulse');
+                    timerEl.textContent = "00.00";
+                    selectedAnswerIndex = -1;
+                    checkAnswer();
+                }
+            }, 10); // Perbarui setiap 10ms
+
+            selectedAnswerIndex = null;
+            const currentQuestion = quizData[currentPacket][currentQuestionIndex];
+            questionText.textContent = `Soal ${currentQuestionIndex + 1}: ${currentQuestion.question}`;
+            optionsContainer.innerHTML = '';
+            validationMessage.style.display = 'none';
+            confirmButton.style.display = 'block';
+            nextButton.style.display = 'none';
+            
+            // Membuat tombol untuk setiap opsi jawaban dengan label A, B, C, D
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                const optionLabel = String.fromCharCode(65 + index); // Konversi index ke A, B, C, D
+                button.textContent = `${optionLabel}. ${option}`;
+                button.classList.add('option-button');
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsContainer.appendChild(button);
+            });
+        }
+        
+        // Fungsi untuk menandai jawaban yang dipilih
+        function selectAnswer(index) {
+            selectedAnswerIndex = index;
+            const allOptions = optionsContainer.querySelectorAll('.option-button');
+            allOptions.forEach((button, i) => {
+                if (i === index) {
+                    button.classList.add('selected');
+                } else {
+                    button.classList.remove('selected');
+                }
+            });
+        }
+
+        // Fungsi untuk memeriksa jawaban setelah tombol konfirmasi ditekan
+        function checkAnswer() {
+            clearInterval(timerInterval);
+            clearInterval(tickSoundInterval);
+            timerEl.classList.remove('pulse');
+
+            // Jika waktu habis
+            if (selectedAnswerIndex === -1) {
+                validationMessage.textContent = "Waktu Habis! Jawaban tidak dipilih.";
+                validationMessage.classList.remove('correct');
+                validationMessage.classList.add('incorrect');
+                validationMessage.style.display = 'block';
+                confirmButton.style.display = 'none';
+                nextButton.style.display = 'block';
+                incorrectSound.triggerAttackRelease("C3", "8n");
+
+                const allOptions = optionsContainer.querySelectorAll('.option-button');
+                allOptions.forEach(button => button.disabled = true);
+                return; 
+            }
+
+            // Jika tidak ada jawaban yang dipilih
+            if (selectedAnswerIndex === null) {
+                validationMessage.textContent = "Silakan pilih salah satu jawaban terlebih dahulu.";
+                validationMessage.classList.remove('correct', 'incorrect');
+                validationMessage.style.display = 'block';
+                return;
+            }
+
+            const currentQuestion = quizData[currentPacket][currentQuestionIndex];
+            const allOptions = optionsContainer.querySelectorAll('.option-button');
+            const isCorrect = selectedAnswerIndex === currentQuestion.answer;
+
+            // Memainkan efek suara
+            if (isCorrect) {
+                correctSound.triggerAttackRelease("C5", "8n");
+                correctAnswers++;
+                validationMessage.textContent = "Jawabanmu Benar! Hebat!";
+                validationMessage.classList.remove('incorrect');
+                validationMessage.classList.add('correct');
+            } else {
+                incorrectSound.triggerAttackRelease("C3", "8n");
+                incorrectAnswers++;
+                validationMessage.textContent = `Jawabanmu Salah. Yang benar adalah: ${currentQuestion.options[currentQuestion.answer]}`;
+                validationMessage.classList.remove('correct');
+                validationMessage.classList.add('incorrect');
+            }
+
+            validationMessage.style.display = 'block';
+            confirmButton.style.display = 'none';
+
+            // Menonaktifkan semua tombol opsi setelah menjawab
+            allOptions.forEach((button, index) => {
+                button.disabled = true;
+                if (index === selectedAnswerIndex) {
+                    button.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+                if (index === currentQuestion.answer && !isCorrect) {
+                    button.classList.add('correct');
+                }
+            });
+
+            // Menyimpan skor ke localStorage setelah jawaban dikonfirmasi
+            if (currentGroupIndex !== null) {
+                groups[currentGroupIndex].score += isCorrect ? 10 : 0; // Tambahkan poin jika benar
+                renderScoreboard();
+                saveScores(); // Simpan skor final
+            }
+
+            // Menampilkan tombol "Soal Selanjutnya"
+            nextButton.style.display = 'block';
+        }
+
+        // Fungsi untuk berpindah ke soal berikutnya
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData[currentPacket].length) {
+                displayQuestion();
+            } else {
+                displayResults();
+            }
+        }
+
+        // Fungsi untuk menampilkan hasil akhir
+        function displayResults() {
+            // Memainkan efek suara hasil akhir
+            resultsSound.triggerAttackRelease(["C4", "E4", "G4", "C5"], "2n");
+            
+            // Perbarui skor tim
+            if (currentGroupIndex !== null) {
+                groups[currentGroupIndex].score += correctAnswers * 10; // Tambahkan skor final
+                renderScoreboard();
+                saveScores(); // Simpan skor final
+            }
+
+            correctAnswersEl.textContent = correctAnswers;
+            incorrectAnswersEl.textContent = incorrectAnswers;
+            showPage('results-page');
+        }
+
+        // Fungsi untuk mereset kuis dan kembali ke halaman awal
+        function resetQuiz() {
+            currentPacket = null;
+            currentGroupIndex = null;
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            
+            // Kembali ke halaman pemilihan tim dan sembunyikan tampilan amplop
+            showPage('start-page');
+            envelopeSelectionView.style.display = 'none';
+        }
+
+        // Event listener untuk tombol amplop
+        envelopeButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const packetId = e.target.dataset.packet;
+                startQuiz(packetId);
+            });
+        });
+
+        // Event listener untuk tombol "Konfirmasi Jawaban"
+        confirmButton.addEventListener('click', checkAnswer);
+
+        // Event listener untuk tombol "Soal Selanjutnya"
+        nextButton.addEventListener('click', nextQuestion);
+
+        // Event listener untuk tombol "Hapus Semua Skor"
+        resetButton.addEventListener('click', () => {
+             // Menggunakan confirm() untuk validasi
+            if (confirm("Apakah Anda yakin ingin menghapus semua skor?")) {
+                resetScores();
+            }
+        });
+        
+        // Panggil fungsi inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadScores(); // Muat skor dari penyimpanan saat halaman dimuat
+            renderGroupButtons();
+            showPage('start-page');
+        });
+
+    </script>
+</body>
+</html>
